@@ -1,0 +1,2 @@
+# The offline TypeScript implementation has no Python dependencies.
+

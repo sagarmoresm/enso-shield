@@ -1,0 +1,519 @@
+.network-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.network-panel .panel-head {
+  min-height: 60px;
+  padding: 12px 17px;
+}
+.map-actions,
+.view-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.view-switch {
+  padding: 3px;
+  border-radius: 9px;
+  background: #f0f4f8;
+  gap: 1px;
+}
+.view-switch button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 550;
+  padding: 6px 10px;
+  color: #50647c;
+  background: transparent;
+}
+.view-switch button[aria-pressed='true'] {
+  background: white;
+  color: #105bc8;
+  box-shadow: 0 1px 3px #12355220;
+}
+.map-actions .icon-button {
+  min-height: 33px;
+  width: 33px;
+}
+.map-stage {
+  background: #102b44;
+  flex: 1;
+  min-height: clamp(284px, 22.6vw, 390px);
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.map-stage.compact-stage {
+  min-height: 388px;
+}
+.single-network .map-stage {
+  min-height: clamp(340px, 54vh, 640px);
+}
+.map-expanded {
+  position: fixed;
+  inset: 14px;
+  z-index: 80;
+  box-shadow: 0 0 0 30px #081c3380;
+}
+.map-expanded .map-stage {
+  min-height: 0;
+}
+body:has(.map-expanded) {
+  overflow: hidden;
+}
+.diagram,
+.zoom-world,
+.schematic,
+.geographic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.diagram.can-drag {
+  cursor: grab;
+  touch-action: none;
+}
+.diagram.can-drag:active {
+  cursor: grabbing;
+}
+.zoom-world {
+  background: #102d47 url('/district.svg') center/100% 100% no-repeat;
+  transition: transform 0.22s ease;
+}
+.can-drag:active .zoom-world {
+  transition: none;
+}
+.schematic path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.schematic .pipe {
+  cursor: pointer;
+}
+.schematic .pipe .casing,
+.trunk .casing {
+  stroke: #071e36;
+  opacity: 0.74;
+}
+.trunk .casing {
+  stroke-width: 8;
+}
+.water-line {
+  stroke: #37b4ff;
+}
+.trunk .water-line {
+  stroke-width: 5.2;
+  stroke: #218fed;
+}
+.pipe rect {
+  stroke: #37b4ff;
+  fill: #102a42;
+  stroke-width: 2.3;
+  vector-effect: non-scaling-stroke;
+}
+.pipe.elevated .water-line,
+.pipe.elevated rect {
+  stroke: #ff6171;
+}
+.schematic .flow {
+  stroke: #d2f6ff;
+  stroke-width: 1.9;
+  stroke-dasharray: 4 30;
+  pointer-events: none;
+}
+.schematic .flow.moving {
+  animation: flow 1.6s linear infinite;
+}
+.pipe:is(:hover, :focus-visible, .selected) .water-line {
+  stroke-width: 5.1;
+  stroke: #99e5ff;
+}
+.pipe:is(:hover, :focus-visible, .selected) rect {
+  fill: white;
+}
+.pipe.elevated.selected .water-line,
+.pipe.elevated:hover .water-line {
+  stroke: #ff6779;
+}
+.pipe.elevated.selected .casing {
+  stroke: #9c2431;
+  stroke-width: 9px;
+}
+.compact-stage .node-1 > span {
+  top: 97%;
+  left: 62%;
+}
+.compact-stage .node-3 > span {
+  left: 35%;
+}
+.compact-stage .station-1 > span {
+  transform: translateX(-89%);
+}
+.compact-stage .zone-node > span {
+  line-height: 1.12;
+}
+.compact-stage .map-caption {
+  font-size: 0;
+  bottom: 9px;
+}
+.compact-stage .map-caption svg {
+  display: none;
+}
+@container (min-width:550px) and (max-width:720px) {
+  .network-panel .map-caption {
+    display: none;
+  }
+  .network-panel .map-layer {
+    left: 8px;
+    top: 8px;
+  }
+  .diagram .node-6.above > span {
+    transform: translateX(-18%);
+  }
+}
+@container (max-width:720px) {
+  .network-panel .panel-head h2:after {
+    content: ' · Simulated';
+    font-size: 11px;
+    font-weight: 500;
+    color: #607187;
+  }
+}
+@container (max-width:549px) {
+  .network-panel .panel-head h2:after {
+    display: block;
+    content: 'Simulated network';
+    margin-top: 2px;
+  }
+}
+.pipe.dry .water-line,
+.trunk.dry .water-line {
+  stroke: #8197aa;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -34;
+  }
+}
+.station,
+.zone-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+.station {
+  pointer-events: none;
+  border-radius: 10px;
+  background: linear-gradient(155deg, #1d88f7, #1258d8);
+  box-shadow:
+    0 0 0 4px #2e9dff30,
+    0 3px 6px #06142451;
+  border: 1.5px solid #b9e2ff;
+  color: #fff;
+}
+.station-2,
+.station-3 {
+  background: linear-gradient(155deg, #2185b8, #11608d);
+}
+.station > span,
+.zone-node > span {
+  position: absolute;
+  white-space: nowrap;
+  text-align: center;
+  left: 50%;
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+  color: #f6fbff;
+  font-weight: 570;
+  font-size: clamp(11px, 1.75cqw, 14px);
+  text-shadow:
+    0 1px 3px #041427,
+    0 0 4px #071b2e,
+    1px 0 1px #061c2f,
+    -1px 0 1px #061c2f;
+}
+.station > span {
+  color: #d7efff;
+  font-size: clamp(10.5px, 1.65cqw, 13px);
+  font-weight: 530;
+}
+.zone-node {
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+.zone-node > i {
+  display: block;
+  border: 2px solid #ecffff;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, currentColor 20%, transparent),
+    0 2px 5px #081e35aa;
+  transition:
+    transform 0.2s,
+    width 0.35s,
+    height 0.35s,
+    background 0.4s;
+}
+.zone-node:hover i,
+.zone-node.selected i,
+.zone-node:focus-visible i {
+  transform: scale(1.35);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, currentColor 25%, transparent),
+    0 0 0 6px currentColor;
+}
+.zone-node > span {
+  top: 100%;
+  line-height: 1.25;
+}
+.zone-node.above > span {
+  bottom: 98%;
+  top: auto;
+}
+.zone-node > span > b {
+  display: block;
+  font-weight: 600;
+  font-size: 0.94em;
+  color: #d4e9ff;
+}
+.zone-node:hover > span,
+.zone-node.selected > span {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.zone-node.distress i {
+  animation: warn 2s ease-out 2;
+}
+@keyframes warn {
+  50% {
+    box-shadow: 0 0 0 10px #ff6a7d44;
+  }
+}
+.map-layer,
+.map-controls,
+.map-caption,
+.map-loading {
+  position: absolute;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+}
+.map-layer,
+.map-controls {
+  color: white;
+  border: 1px solid #7493ac66;
+  border-radius: 8px;
+  background: #0b2139ed;
+  box-shadow: 0 2px 4px #0001;
+}
+.map-layer {
+  top: 14px;
+  left: 14px;
+  padding-left: 9px;
+  gap: 4px;
+}
+.map-layer select {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  min-height: 31px;
+  padding: 0 4px;
+  font-size: 11.5px;
+  font-weight: 550;
+  max-width: 164px;
+}
+.map-layer select option {
+  background: white;
+  color: var(--ink);
+}
+.map-controls {
+  right: 14px;
+  top: 14px;
+  display: grid;
+  overflow: hidden;
+}
+.map-controls button {
+  border: 0;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  background: transparent;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+.map-controls button + button {
+  border-top: 1px solid #829eb646;
+}
+.map-controls button:not(:disabled):hover {
+  background: #7fafd845;
+}
+.map-caption {
+  bottom: 12px;
+  left: 14px;
+  color: #c1d8eb;
+  font-size: 10.5px;
+  gap: 5px;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 2px #000;
+}
+.map-loading {
+  bottom: 20px;
+  left: 10px;
+  gap: 7px;
+  color: #ecfbff;
+  background: #102844ef;
+  pointer-events: none;
+  padding: 7px 12px;
+  font-size: 11px;
+  border-radius: 7px;
+}
+.map-loading svg {
+  animation: waiting 1s linear infinite;
+}
+@keyframes waiting {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.map-message {
+  background: var(--paper);
+  color: var(--secondary);
+  font-size: 12px;
+  padding: 9px 12px;
+  text-align: center;
+}
+.map-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px clamp(10px, 3cqw, 30px);
+  padding: 13px 12px;
+  flex-wrap: wrap;
+  color: #506780;
+  font-size: clamp(11px, 1.73cqw, 13px);
+}
+.map-legend span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.map-legend i {
+  width: 9px;
+  height: 9px;
+  display: block;
+  border-radius: 50%;
+}
+.map-legend .line-key:before {
+  content: '';
+  background: #1e9beb;
+  width: 17px;
+  height: 3px;
+  border-radius: 3px;
+}
+.map-legend .meter-key:before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  border: 1.7px solid #2393de;
+  border-radius: 2px;
+}
+.geographic .leaflet-marker-icon.geo-dot {
+  display: grid;
+  place-items: center;
+}
+.geographic.leaflet-container {
+  background-color: #dce6ef;
+  background-image:
+    linear-gradient(#94acc52e 1px, transparent 1px), linear-gradient(90deg, #94acc52e 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.geo-dot span {
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #08223a66;
+}
+.geographic-stage .map-layer,
+.geographic-stage .map-controls {
+  color: var(--ink);
+  background: white;
+  border-color: var(--border);
+}
+@container (max-width:549px) {
+  .map-legend {
+    gap: 6px 12px;
+  }
+  .station {
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+  }
+  .map-stage .station > span {
+    font-size: 10px;
+    top: calc(100% + 3px);
+  }
+  .zone-node > span {
+    font-size: 11px;
+  }
+  .map-controls {
+    top: 40%;
+    right: 8px;
+  }
+  .map-controls button {
+    width: 27px;
+    height: 28px;
+  }
+  .map-layer {
+    top: 10px;
+    left: 10px;
+  }
+  .schematic .trunk .water-line {
+    stroke-width: 4px;
+  }
+  .map-caption {
+    font-size: 9px;
+    bottom: 6px;
+    left: 10px;
+  }
+}
+@container (max-width:410px) {
+  .network-panel .panel-head {
+    padding: 10px;
+  }
+  .network-panel h2 {
+    font-size: 15px;
+  }
+  .map-actions {
+    gap: 4px;
+  }
+  .view-switch button {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .view-switch button svg {
+    display: none;
+  }
+  .map-legend {
+    font-size: 10px;
+    gap: 7px 10px;
+  }
+}

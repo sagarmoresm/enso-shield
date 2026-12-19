@@ -1,0 +1,290 @@
+/* Buttons share the same pointer + keyboard origin for the press ripple. */
+:is(
+  button.button,
+  button.icon-button,
+  button.bare-icon,
+  button.metric,
+  button.location,
+  .sidebar nav button,
+  .view-switch button,
+  .map-controls button,
+  .sim-control button
+) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+:is(
+    button.button,
+    button.icon-button,
+    button.bare-icon,
+    button.metric,
+    button.location,
+    .sidebar nav button,
+    .view-switch button,
+    .map-controls button,
+    .sim-control button
+  )::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--blue);
+  opacity: 0;
+}
+button.button.primary::after {
+  background: white;
+}
+.button.primary::before,
+button.metric::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 145px at var(--spot-x, 50%) var(--spot-y, 50%),
+    #ffffff53,
+    transparent 92%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+button.metric::before {
+  background: radial-gradient(
+    circle 175px at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--sign) 12%, transparent),
+    transparent
+  );
+}
+.button.primary::before {
+  z-index: -1;
+}
+.button.present-button::before {
+  content: '';
+  position: absolute;
+  inset: -20% 0;
+  pointer-events: none;
+  transform: translateX(-110%);
+  background: linear-gradient(115deg, transparent 27%, #8edfff45, transparent 72%);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root[data-motion='on'] {
+    .button,
+    .bare-icon,
+    .icon-button,
+    .sidebar nav button,
+    button.metric,
+    .view-switch button {
+      transition:
+        box-shadow 0.25s,
+        border-color 0.25s,
+        background-color 0.22s,
+        color 0.2s,
+        transform 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.5);
+    }
+    .button > svg,
+    .bare-icon > svg,
+    .icon-button > svg,
+    .metric-icon,
+    .sidebar nav button > svg,
+    .zone-node > i,
+    .metric-arrow {
+      transition:
+        transform 0.35s cubic-bezier(0.15, 0.85, 0.26, 1.45),
+        color 0.2s,
+        background 0.25s,
+        box-shadow 0.2s;
+    }
+    button:is(.button, .bare-icon, .icon-button, .location, .metric, .link-button):active:enabled,
+    .sidebar nav button:active,
+    .map-controls button:active:enabled,
+    .view-switch button:active {
+      transform: scale(0.96);
+      transition-duration: 0.08s;
+    }
+    button.metric:active {
+      transform: scale(0.985);
+    }
+    .page-overview .page-heading::before {
+      animation: drift-in 9s cubic-bezier(0.12, 0.63, 0.32, 1) both;
+    }
+    .page-overview .page-heading > div {
+      animation: lift-in 0.55s cubic-bezier(0.2, 0.78, 0.2, 1) backwards;
+    }
+    .page-overview .page-heading > .primary {
+      animation: lift-in 0.52s 0.09s cubic-bezier(0.2, 0.78, 0.2, 1) backwards;
+    }
+    .page-overview .run-arrow {
+      animation: invite 0.7s 0.95s ease-in-out 2;
+    }
+    .button.present-button::before {
+      animation: glide 0.95s 0.4s ease-in-out backwards;
+    }
+    .showcase .show-intro {
+      animation: lift-in 0.48s ease-out backwards;
+    }
+    .showcase .show-intro::before {
+      animation: drift-in 5s ease-out;
+    }
+    .showcase .show-progress [aria-current] {
+      animation: unfold 0.4s ease-out;
+      transform-origin: left;
+    }
+    .zone-node:is(:focus-visible, .selected, .distress)::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      animation: sonar 1.35s ease-out 2;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .diagram:has(.flow.moving) .station-0 svg {
+      animation: source-pulse 1.2s 0.36s ease-out 2;
+    }
+    .sidebar nav .active svg {
+      animation: spring 0.45s ease-out;
+    }
+    .toast {
+      animation: lift-in 0.35s ease-out;
+    }
+    .metric {
+      animation-duration: 0.4s;
+    }
+    .metric .metric-icon {
+      animation: spring 0.44s 0.14s ease-out backwards;
+    }
+    .metric:nth-child(2) .metric-icon {
+      animation-delay: 0.19s;
+    }
+    .metric:nth-child(3) .metric-icon {
+      animation-delay: 0.24s;
+    }
+    .metric:nth-child(4) .metric-icon {
+      animation-delay: 0.29s;
+    }
+  }
+}
+@media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root[data-motion='on'] {
+    .button:enabled:hover {
+      transform: translateY(-2px);
+    }
+    .button.primary:enabled:hover::before,
+    button.metric:hover::before {
+      opacity: 1;
+    }
+    button.metric:hover .metric-icon {
+      transform: scale(1.09) rotate(-7deg);
+    }
+    button.metric:hover .metric-arrow {
+      transform: translate(3px, -3px);
+    }
+    .button:enabled:hover > svg:not(.run-arrow),
+    .icon-button:enabled:hover > svg,
+    .sidebar nav button:hover svg {
+      transform: scale(1.13);
+    }
+    .button:hover .run-arrow {
+      transform: translateX(4px);
+    }
+    .bare-icon:enabled:hover > svg {
+      transform: rotate(-12deg) scale(1.14);
+    }
+    button:hover > .lucide-rotate-ccw {
+      transform: rotate(-55deg);
+    }
+    .button.present-button:hover::before {
+      animation: glide-hover 0.8s ease-out;
+    }
+    .top-alerts:hover > svg {
+      animation: ring-bell 0.52s ease-in-out;
+    }
+    .display-trigger:hover > svg {
+      animation: spring 0.46s ease-out;
+    }
+    .slider input:hover::-webkit-slider-thumb {
+      transform: scale(1.16);
+    }
+    .slider input::-webkit-slider-thumb {
+      transition: transform 0.18s;
+    }
+  }
+}
+@keyframes lift-in {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+}
+@keyframes drift-in {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes invite {
+  50% {
+    transform: translateX(4px);
+  }
+}
+@keyframes source-pulse {
+  50% {
+    transform: scale(1.2);
+  }
+}
+@keyframes glide {
+  to {
+    transform: translateX(110%);
+  }
+}
+@keyframes glide-hover {
+  to {
+    transform: translateX(110%);
+  }
+}
+@keyframes unfold {
+  from {
+    transform: scaleX(0.1);
+  }
+}
+@keyframes sonar {
+  0% {
+    opacity: 0.86;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.55);
+  }
+}
+@keyframes spring {
+  0% {
+    transform: scale(0.78) rotate(-11deg);
+  }
+  55% {
+    transform: scale(1.12) rotate(5deg);
+  }
+}
+@keyframes ring-bell {
+  22%,
+  65% {
+    transform: rotate(16deg);
+  }
+  42%,
+  86% {
+    transform: rotate(-12deg);
+  }
+}
+:root[data-motion='off'] *,
+:root[data-motion='off'] *::before,
+:root[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
