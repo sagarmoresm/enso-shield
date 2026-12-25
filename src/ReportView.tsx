@@ -4,7 +4,14 @@ import { zones } from './model'
 import type { Demo } from './operations'
 import { recommendations } from './operations'
 import { Panel, fmt } from './visuals'
-import { disclosure, reportFacts, reportHeaders, reportRows } from './reports'
+import {
+  DEFAULT_ENSO_REPORT_CONTEXT,
+  disclosure,
+  reportFacts,
+  reportHeaders,
+  reportRows,
+  type EnsoReportContext,
+} from './reports'
 
 export function ReportView({
   demo,
@@ -12,6 +19,7 @@ export function ReportView({
   model,
   baseline,
   optimised,
+  enso = DEFAULT_ENSO_REPORT_CONTEXT,
   actions,
 }: {
   demo: Demo
@@ -19,14 +27,15 @@ export function ReportView({
   model: Model
   baseline: Allocation
   optimised: Allocation
+  enso?: EnsoReportContext
   actions?: ReactNode
 }) {
   const active = demo.incidents.filter((i) => i.status !== 'Resolved')
   return (
     <div className="print-report">
-      <Panel title="Aqua Sentinel municipal planning report" sub={disclosure} action={actions}>
+      <Panel title="ENSO SHIELD climate & municipal planning report" sub={disclosure} action={actions}>
         <dl className="facts panel-body">
-          {reportFacts(demo, run, model).map(([key, value]) => (
+          {reportFacts(demo, run, model, enso).map(([key, value]) => (
             <div key={key}>
               <dt>{key}</dt>
               <dd>{value}</dd>

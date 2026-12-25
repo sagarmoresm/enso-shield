@@ -20,6 +20,7 @@ import { categories, capacity, dateAt, mean, sum, zones, zoneCode, mldToLps } fr
 import type { Allocation, Model, Run, Scenario, ScenarioKey, Category, Reading } from './model'
 import { ranges, presets, normal } from './model'
 import { AnimatedValue, Panel, Plot, Spark, colors, fmt, pct, status } from './visuals'
+import { CardRidge, type RidgeTone } from './components/AtlasArtwork'
 import type { Selection } from './network'
 import { recommendations } from './operations'
 import type { Demo } from './operations'
@@ -45,6 +46,7 @@ export function Metric({
   icon: Icon = Activity,
   spark,
   tone = '',
+  ridge,
   onClick,
   coverage,
 }: {
@@ -55,6 +57,7 @@ export function Metric({
   icon?: typeof Activity
   spark?: number[]
   tone?: string
+  ridge?: RidgeTone
   onClick?: () => void
   coverage?: number
 }) {
@@ -114,6 +117,7 @@ export function Metric({
         )}
       </span>
       <span className="metric-note">{note}</span>
+      {ridge && <CardRidge tone={ridge} />}
     </Tag>
   )
 }

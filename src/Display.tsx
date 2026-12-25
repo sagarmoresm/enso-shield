@@ -2,20 +2,20 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 import type { ReactNode } from 'react'
 import { Clapperboard, Sparkles, Waves } from 'lucide-react'
 
-const setting = 'aqua-sentinel-display-v1'
+const setting = 'enso-shield-display-v2'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 
 function preferences() {
   try {
     const saved = JSON.parse(localStorage.getItem(setting) || '{}')
-    return { cinema: saved.cinema !== false, motion: saved.motion !== false }
+    return { cinema: saved.cinema === true, motion: saved.motion !== false }
   } catch {
-    return { cinema: true, motion: true }
+    return { cinema: false, motion: true }
   }
 }
 
 const Display = createContext({
-  cinema: true,
+  cinema: false,
   motion: true,
   limited: false,
   toggle: (_key: 'cinema' | 'motion') => {},
@@ -25,10 +25,12 @@ export const useMotion = () => useContext(Display).motion
 
 // Keep pointer interactions out of React's render path, including during telemetry updates.
 function attachEffects() {
+  // Older engines can silently apply a pseudo-element animation to the button itself.
+  const supportsRipple = 'KeyframeEffect' in window && 'pseudoElement' in KeyframeEffect.prototype
   const targets =
     'button:is(.button,.icon-button,.bare-icon,.metric,.location),.sidebar nav button,.view-switch button,.map-controls button,.sim-control button'
   function ripple(e: PointerEvent | KeyboardEvent) {
-    if (!(e.target instanceof Element)) return
+    if (!supportsRipple || !(e.target instanceof Element)) return
     const button = e.target.closest<HTMLButtonElement>(targets)
     if (!button || button.disabled) return
     const keys = e instanceof KeyboardEvent
@@ -78,11 +80,11 @@ export function DisplayProvider({ children }: { children: ReactNode }) {
   }, [])
   useLayoutEffect(() => {
     const root = document.documentElement
-    root.dataset.theme = prefs.cinema ? 'cinema' : 'light'
+    root.dataset.theme = prefs.cinema ? 'cinema' : 'atlas'
     root.dataset.motion = motion ? 'on' : 'off'
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', prefs.cinema ? '#071221' : '#f4f7fa')
+      ?.setAttribute('content', prefs.cinema ? '#07111F' : '#F3EDE0')
     try {
       localStorage.setItem(setting, JSON.stringify(prefs))
     } catch {
@@ -153,7 +155,7 @@ export function DisplayControls() {
           <strong>Display settings</strong>
           <button role="switch" aria-checked={cinema} onClick={() => toggle('cinema')}>
             <Clapperboard size={17} />
-            Cinematic theme
+            Dark control mode
             <i />
           </button>
           <button role="switch" aria-checked={motion} disabled={limited} onClick={() => toggle('motion')}>

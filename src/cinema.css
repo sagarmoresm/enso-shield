@@ -77,30 +77,32 @@
 @media screen {
   :root[data-theme='cinema'] {
     color-scheme: dark;
-    --ink: #f0f7ff;
-    --secondary: #a4b8cf;
-    --muted: #8ba4bd;
-    --border: #20354e;
-    --paper: #101f34;
-    --navy: #e8f6ff;
-    --blue: #58caff;
-    --teal: #36e0ce;
-    --gold: #ffbd68;
-    --healthy: #50e6ae;
-    --periwinkle: #929ffc;
-    --slate: #8099b6;
-    --reference: #c5d6ec;
-    --gridline: #263b52;
-    --track: #2a405b;
-    --toggle: #117ac6;
-    --canvas: #060e1c;
-    --surface: #0c1a2c;
-    --raised: #142943;
-    --copy: #c2d4e8;
+    --ink: #F1F5F9;
+    --secondary: #9BAEC4;
+    --muted: #7F95AE;
+    --border: #1E324B;
+    --paper: #0F2034;
+    --navy: #E8F3FF;
+    --blue: #348BFF;
+    --teal: #36D5E7;
+    --warm: #FF7043;
+    --gold: #F5B94C;
+    --healthy: #38D6A0;
+    --periwinkle: #7CAEFF;
+    --slate: #7D95B2;
+    --reference: #B8CCE2;
+    --gridline: #1C3149;
+    --track: #1F354E;
+    --toggle: #2173DC;
+    --canvas: #07111F;
+    --surface: #0D1B2B;
+    --raised: #13263A;
+    --copy: #C4D4E6;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     color: var(--ink);
     background: var(--canvas);
     accent-color: var(--blue);
-    scrollbar-color: #344d69 var(--canvas);
+    scrollbar-color: #2B4563 var(--canvas);
 
     :focus-visible {
       outline-color: #7edfff;
@@ -111,89 +113,94 @@
     }
     .app,
     .showcase {
-      background: radial-gradient(ellipse at 72% 0, #102d47a8 0, transparent 55%) top/100% 920px no-repeat;
+      background: var(--canvas);
     }
     .sidebar {
-      background: linear-gradient(175deg, #0c1b30 0%, #081425 42%, #081322 100%);
-      border-right-color: #1b3048;
+      background: #091524;
+      border-right-color: var(--border);
     }
     .brand img,
     .show-brand img {
-      filter: drop-shadow(0 0 10px #198af655);
+      filter: none;
     }
     .brand strong span {
       color: var(--blue);
     }
     .nav-label {
       color: var(--muted);
+      text-transform: none;
+      letter-spacing: 0.01em;
     }
     .sidebar nav button,
     .sidebar-footer {
-      color: #b7cbe1;
+      color: var(--secondary);
     }
     .sidebar nav button svg,
     .location svg,
     .bare-icon,
     .icon-button {
-      color: #91acc8;
+      color: var(--muted);
     }
     .sidebar nav button.active {
-      color: #84e4ff;
-      background: linear-gradient(102deg, #164570, #102a46);
-      box-shadow:
-        inset 3px 0 #50d9ff,
-        inset 0 1px #5fc1fa1c;
+      color: var(--ink);
+      background: var(--raised);
+      box-shadow: inset 2px 0 var(--blue);
     }
     .sidebar nav button.active svg,
     .sidebar nav button:hover svg {
-      color: #65dcff;
+      color: var(--ink);
     }
     .sidebar nav b {
-      color: #ffadb1;
-      background: #492130;
+      color: #F5B94C;
+      background: #2C2416;
     }
     .sim-control button {
-      background: #0c2034;
+      background: var(--surface);
     }
     .pulse-icon:not(.paused) {
       color: var(--healthy);
+      animation: none;
     }
     .pulse-icon.paused {
       color: var(--muted);
     }
     .topbar,
     .show-head {
-      background: #091628;
-      border-color: #20344a;
+      background: #091524;
+      border-color: var(--border);
     }
     .top-alerts i {
-      background: #ff737d;
-      border-color: #0c1828;
+      background: var(--warm);
+      border-color: #091524;
     }
     .location-menu,
     .panel.display-options,
     .modal {
-      background: #102139;
-      box-shadow: 0 18px 46px #01071499;
+      background: var(--surface);
+      box-shadow: 0 12px 32px #02081380;
     }
     .modal::backdrop {
-      background: #010919aa;
-      backdrop-filter: blur(5px);
+      background: #030914b3;
+      backdrop-filter: blur(4px);
     }
     .data-badge {
-      color: #82dfff;
-      background: #113451;
+      color: var(--secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-transform: none;
+      letter-spacing: 0;
     }
     .data-badge::before {
-      box-shadow: 0 0 8px #74dfff77;
+      box-shadow: none;
+      animation: none;
     }
     .button,
     .icon-button,
     select:not(.map-layer select),
     input[type='number'] {
-      background: var(--paper);
-      color: #d8ecff;
-      border-color: #2a445e;
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
     }
     .icon-button.mobile-toggle {
       background: transparent;
@@ -208,30 +215,26 @@
     .display-options button:enabled:hover,
     .display-trigger[aria-expanded='true'] {
       background: var(--raised);
-      color: #e3f6ff;
+      color: var(--ink);
     }
     .display-trigger {
-      color: #7cd6ff;
+      color: var(--secondary);
     }
     .button.present-button {
-      background: linear-gradient(110deg, #123967, #0f2a47);
-      color: #b9ebff;
-      border-color: #2d628e;
+      background: var(--raised);
+      color: var(--ink);
+      border-color: var(--border);
     }
     .button.primary {
-      color: #021629;
-      font-weight: 710;
-      border-color: #8ce9ff9e;
-      background: linear-gradient(110deg, #83f3ff, #44cbff 56%, #6aaaff 100%);
-      box-shadow:
-        inset 0 1px #edfdff66,
-        0 4px 16px #009cf12b;
+      color: #ffffff;
+      font-weight: 560;
+      border-color: #4696ff;
+      background: var(--blue);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
     .button.primary:hover:enabled {
-      background: linear-gradient(110deg, #a3f8ff, #62ddff 56%, #83c1ff 100%);
-      box-shadow:
-        0 5px 22px #0b9be74f,
-        inset 0 1px #ffffff80;
+      background: #4696ff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
     .toast {
       color: #f0fbff;
@@ -307,15 +310,14 @@
       stroke-width: 2.4;
     }
     .panel {
-      background: linear-gradient(135deg, #0f2035, #0b192c 77%);
-      box-shadow:
-        inset 0 1px #bde6ff06,
-        0 5px 16px #01091624;
+      background: var(--surface);
+      border-color: var(--border);
+      box-shadow: 0 2px 10px #02081330;
     }
     .metric {
       --sign: var(--blue);
-      --tint: color-mix(in srgb, var(--sign) 12%, transparent);
-      background: radial-gradient(ellipse at top left, var(--tint), transparent 78%), var(--surface);
+      --tint: color-mix(in srgb, var(--sign) 8%, transparent);
+      background: var(--surface);
     }
     .metric.teal {
       --sign: var(--teal);
@@ -580,6 +582,28 @@
   :root[data-theme='cinema'] .page-overview .network-panel .panel-head {
     min-height: 52px;
     padding-block: 9px;
+  }
+}
+@media screen and (min-width: 1001px) and (max-height: 740px) {
+  :root[data-theme='cinema'] .page-overview {
+    --gap: 12px;
+    .page-heading {
+      padding-block: 14px 16px;
+      gap: 10px;
+    }
+    .metric {
+      padding-block: 10px;
+    }
+    .priorities .panel-head {
+      padding-block: 9px 4px;
+      min-height: 40px;
+    }
+    .storage-rates {
+      padding-block: 9px;
+    }
+    .network-panel .map-legend {
+      padding-block: 10px;
+    }
   }
 }
 @media screen and (max-width: 760px) {

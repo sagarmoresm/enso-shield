@@ -1,0 +1,960 @@
+/* ============================================================
+   ENSO SHIELD — Illustrated Hydrological Atlas UI Theme
+   Warm cream parchment, deep pine-teal pill sidebar, sunlit
+   apricot active pills, sculpted landscape KPI waves & motion
+   ============================================================ */
+
+@media screen {
+  :root[data-theme='atlas'],
+  :root:not([data-theme='cinema']) {
+    color-scheme: light;
+    --canvas: #F3EDE0;
+    --surface: #FBF7EE;
+    --raised: #F1E8D8;
+    --paper: #F7F1E5;
+    --ink: #173B44;
+    --copy: #2B4F58;
+    --secondary: #537178;
+    --muted: #6C868C;
+    --border: #DFD2BE;
+    --navy: #173B44;
+    --blue: #1D5D6B;
+    --teal: #2E7D8C;
+    --warm: #DA7B55;
+    --gold: #DE9752;
+    --warning-token: #C88336;
+    --healthy: #4F8261;
+    --success-token: #487B5B;
+    --periwinkle: #8873A6;
+    --slate: #527078;
+    --reference: #527078;
+    --gridline: #E3D8C6;
+    --track: #E2D7C5;
+    --sidebar-bg: #1D4B55;
+    --sidebar-ink: #EDF3F1;
+    --sidebar-muted: #B6CBCB;
+    --pill-active: #FDE4B6;
+    --pill-active-ink: #163C45;
+    --card-shadow: 0 8px 22px rgba(24, 56, 65, 0.08);
+    --card-shadow-hover: 0 12px 28px rgba(24, 56, 65, 0.13);
+    --serif: 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    background: var(--canvas);
+    color: var(--ink);
+    accent-color: var(--blue);
+  }
+
+  /* ---- Global Canvas & Painted Top Horizon ---- */
+  :root[data-theme='atlas'] body,
+  :root:not([data-theme='cinema']) body {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+
+  :root[data-theme='atlas'] .app,
+  :root:not([data-theme='cinema']) .app {
+    background: var(--canvas);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: clip;
+  }
+
+  /* Top illustrated mountain sunrise backdrop */
+  .atlas-horizon-layer {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 300px;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  :root[data-theme='cinema'] .atlas-horizon-layer,
+  :root[data-theme='cinema'] .atlas-footer-valley,
+  :root[data-theme='cinema'] .atlas-card-ridge,
+  :root[data-theme='cinema'] .atlas-sidebar-motto {
+    display: none;
+  }
+
+  .atlas-horizon-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    opacity: 0.92;
+    mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%);
+  }
+
+  .atlas-sky-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Subtle drifting horizon animations */
+  :root[data-motion='on'] .atlas-cloud.cloud-a {
+    animation: atlasDriftA 22s ease-in-out infinite alternate;
+  }
+  :root[data-motion='on'] .atlas-cloud.cloud-b {
+    animation: atlasDriftB 28s ease-in-out infinite alternate;
+  }
+  :root[data-motion='on'] .atlas-cloud.cloud-c {
+    animation: atlasDriftA 34s ease-in-out infinite alternate-reverse;
+  }
+  :root[data-motion='on'] .atlas-sun {
+    animation: atlasSunBreathe 8s ease-in-out infinite alternate;
+    transform-origin: 720px 118px;
+  }
+  :root[data-motion='on'] .valley-wave-a {
+    animation: atlasWaveSlide 14s ease-in-out infinite alternate;
+  }
+  :root[data-motion='on'] .valley-wave-b {
+    animation: atlasWaveSlide 18s ease-in-out infinite alternate-reverse;
+  }
+
+  /* ---- Deep Teal Floating Pill Sidebar ---- */
+  :root[data-theme='atlas'] .sidebar,
+  :root:not([data-theme='cinema']) .sidebar {
+    top: 16px;
+    bottom: 16px;
+    left: 14px;
+    width: 214px;
+    border-radius: 34px;
+    background: linear-gradient(180deg, #1E4D57 0%, #19424B 55%, #163941 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 14px 36px rgba(15, 42, 48, 0.24);
+    padding: 20px 12px 18px;
+    z-index: 60;
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :root[data-theme='atlas'] .app.collapsed .sidebar,
+  :root:not([data-theme='cinema']) .app.collapsed .sidebar {
+    width: 72px;
+    border-radius: 28px;
+    padding-inline: 10px;
+  }
+
+  :root[data-theme='atlas'] .workspace,
+  :root:not([data-theme='cinema']) .workspace {
+    position: relative;
+    z-index: 2;
+    margin-left: 238px;
+    transition: margin-left 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :root[data-theme='atlas'] .app.collapsed .workspace,
+  :root:not([data-theme='cinema']) .app.collapsed .workspace {
+    margin-left: 96px;
+  }
+
+  :root[data-theme='atlas'] .app.citizen-mode .workspace,
+  :root:not([data-theme='cinema']) .app.citizen-mode .workspace {
+    margin-left: 0;
+  }
+
+  :root[data-theme='atlas'] .sidebar .brand,
+  :root:not([data-theme='cinema']) .sidebar .brand {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 4px 10px 16px;
+    margin-bottom: 12px;
+  }
+
+  :root[data-theme='atlas'] .sidebar .brand strong,
+  :root:not([data-theme='cinema']) .sidebar .brand strong {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #FDF7EC;
+  }
+
+  :root[data-theme='atlas'] .sidebar .brand strong span,
+  :root:not([data-theme='cinema']) .sidebar .brand strong span {
+    color: #FDE4B6;
+  }
+
+  :root[data-theme='atlas'] .sidebar .brand small,
+  :root:not([data-theme='cinema']) .sidebar .brand small {
+    color: #C3D7D5;
+  }
+
+  :root[data-theme='atlas'] .sidebar nav,
+  :root:not([data-theme='cinema']) .sidebar nav {
+    display: grid;
+    gap: 5px;
+    padding: 0;
+  }
+
+  :root[data-theme='atlas'] .sidebar nav button,
+  :root:not([data-theme='cinema']) .sidebar nav button {
+    border-radius: 14px;
+    padding: 10px 12px;
+    color: #DCE9E7;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition:
+      background 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s ease,
+      transform 0.16s ease,
+      box-shadow 0.2s ease;
+  }
+
+  :root[data-theme='atlas'] .sidebar nav button svg,
+  :root:not([data-theme='cinema']) .sidebar nav button svg {
+    color: #C2D7D5;
+  }
+
+  :root[data-theme='atlas'] .sidebar nav button:hover:not(.active),
+  :root:not([data-theme='cinema']) .sidebar nav button:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    transform: translateX(3px);
+  }
+
+  :root[data-theme='atlas'] .sidebar nav button.active,
+  :root:not([data-theme='cinema']) .sidebar nav button.active {
+    background: var(--pill-active);
+    color: var(--pill-active-ink);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(10, 32, 38, 0.2);
+  }
+
+  :root[data-theme='atlas'] .sidebar nav button.active svg,
+  :root:not([data-theme='cinema']) .sidebar nav button.active svg {
+    color: var(--pill-active-ink);
+  }
+
+  :root[data-theme='atlas'] .sidebar nav b,
+  :root:not([data-theme='cinema']) .sidebar nav b {
+    background: #E28862;
+    color: #FFFFFF;
+  }
+
+  .atlas-sidebar-motto {
+    text-align: center;
+    padding: 10px 12px 6px;
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    color: #E7F0EE;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.35;
+    opacity: 0.92;
+  }
+
+  :root[data-theme='atlas'] .app.collapsed .atlas-sidebar-motto,
+  :root:not([data-theme='cinema']) .app.collapsed .atlas-sidebar-motto {
+    display: none;
+  }
+
+  :root[data-theme='atlas'] .sim-control button,
+  :root:not([data-theme='cinema']) .sim-control button {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    color: #ECF4F2;
+  }
+
+  :root[data-theme='atlas'] .sim-control button:hover,
+  :root:not([data-theme='cinema']) .sim-control button:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  :root[data-theme='atlas'] .sim-control small,
+  :root:not([data-theme='cinema']) .sim-control small {
+    color: #BDD2D0;
+  }
+
+  /* ---- Calm Translucent Floating Topbar ---- */
+  :root[data-theme='atlas'] .topbar,
+  :root:not([data-theme='cinema']) .topbar {
+    background: rgba(251, 247, 238, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(223, 210, 190, 0.85);
+    border-radius: 999px;
+    margin: 16px 24px 0;
+    padding: 6px 14px;
+    min-height: 52px;
+    box-shadow: 0 6px 18px rgba(24, 56, 65, 0.07);
+    position: sticky;
+    top: 12px;
+    z-index: 25;
+  }
+
+  :root[data-theme='atlas'] .location,
+  :root:not([data-theme='cinema']) .location {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  :root[data-theme='atlas'] .location svg,
+  :root:not([data-theme='cinema']) .location svg {
+    color: var(--blue);
+  }
+
+  :root[data-theme='atlas'] .bare-icon,
+  :root:not([data-theme='cinema']) .bare-icon,
+  :root[data-theme='atlas'] .icon-button,
+  :root:not([data-theme='cinema']) .icon-button {
+    color: var(--ink);
+    border-radius: 12px;
+  }
+
+  :root[data-theme='atlas'] .bare-icon:hover,
+  :root:not([data-theme='cinema']) .bare-icon:hover,
+  :root[data-theme='atlas'] .icon-button:hover,
+  :root:not([data-theme='cinema']) .icon-button:hover {
+    background: #EDE3D3;
+  }
+
+  /* ---- Segmented Pill Tabs ---- */
+  :root[data-theme='atlas'] .enso-tabs,
+  :root:not([data-theme='cinema']) .enso-tabs,
+  :root[data-theme='atlas'] .view-switch,
+  :root:not([data-theme='cinema']) .view-switch {
+    background: #EFE7D8;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    justify-self: start;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  :root[data-theme='atlas'] .enso-tabs button,
+  :root:not([data-theme='cinema']) .enso-tabs button,
+  :root[data-theme='atlas'] .view-switch button,
+  :root:not([data-theme='cinema']) .view-switch button {
+    border-radius: 999px;
+    color: var(--secondary);
+    transition: background 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, transform 0.15s ease;
+  }
+
+  :root[data-theme='atlas'] .enso-tabs button.active,
+  :root:not([data-theme='cinema']) .enso-tabs button.active,
+  :root[data-theme='atlas'] .view-switch button[aria-pressed='true'],
+  :root:not([data-theme='cinema']) .view-switch button[aria-pressed='true'] {
+    background: var(--pill-active);
+    color: var(--pill-active-ink);
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(24, 56, 65, 0.12);
+  }
+
+  /* ---- Warm Editorial Typography ---- */
+  :root[data-theme='atlas'] .page-heading h1,
+  :root:not([data-theme='cinema']) .page-heading h1,
+  :root[data-theme='atlas'] .enso-hero h1,
+  :root:not([data-theme='cinema']) .enso-hero h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #163C45;
+  }
+
+  :root[data-theme='atlas'] .enso-hero h1,
+  :root:not([data-theme='cinema']) .enso-hero h1 {
+    font-size: clamp(30px, 3vw, 42px);
+    line-height: 1.05;
+  }
+
+  :root[data-theme='atlas'] .page-heading h1,
+  :root:not([data-theme='cinema']) .page-heading h1 {
+    font-size: clamp(26px, 2.4vw, 34px);
+  }
+
+  /* ---- Transparent Hero Seated Directly on Painted Horizon ---- */
+  :root[data-theme='atlas'] .enso-hero,
+  :root:not([data-theme='cinema']) .enso-hero {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 14px 4px 10px;
+  }
+
+  :root[data-theme='atlas'] .enso-hero-sub,
+  :root:not([data-theme='cinema']) .enso-hero-sub {
+    color: #2B4F58;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 6px;
+  }
+
+  .atlas-hero-motto {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #2C5E68;
+    letter-spacing: 0.03em;
+  }
+
+  .atlas-hero-motto::before,
+  .atlas-hero-motto::after {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: #C9A978;
+  }
+
+  :root[data-theme='atlas'] .page,
+  :root:not([data-theme='cinema']) .page {
+    padding: 18px 24px 24px;
+  }
+
+  /* ---- Warm Ivory Cards & Panels ---- */
+  :root[data-theme='atlas'] .panel,
+  :root:not([data-theme='cinema']) .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :root[data-theme='atlas'] .panel-head h2,
+  :root:not([data-theme='cinema']) .panel-head h2 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  :root[data-theme='atlas'] .panel-head p,
+  :root:not([data-theme='cinema']) .panel-head p {
+    color: var(--secondary);
+  }
+
+  /* ---- Sculpted Landscape KPI Stat Cards ---- */
+  :root[data-theme='atlas'] .metric,
+  :root:not([data-theme='cinema']) .metric {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    padding: 18px 20px 44px;
+    min-height: 146px;
+    justify-content: flex-start;
+    gap: 6px;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :root[data-theme='atlas'] .metric > *:not(.atlas-card-ridge),
+  :root:not([data-theme='cinema']) .metric > *:not(.atlas-card-ridge) {
+    position: relative;
+    z-index: 2;
+  }
+
+  :root[data-theme='atlas'] button.metric:hover,
+  :root:not([data-theme='cinema']) button.metric:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--card-shadow-hover);
+    border-color: #CBB99E;
+  }
+
+  :root[data-theme='atlas'] .metric-label,
+  :root:not([data-theme='cinema']) .metric-label {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  :root[data-theme='atlas'] .metric-icon,
+  :root:not([data-theme='cinema']) .metric-icon {
+    background: #EFE7D8;
+    color: var(--ink);
+    border-radius: 10px;
+  }
+
+  :root[data-theme='atlas'] .metric-main,
+  :root:not([data-theme='cinema']) .metric-main {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  :root[data-theme='atlas'] .metric-note,
+  :root:not([data-theme='cinema']) .metric-note {
+    color: #2A525B;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .atlas-card-ridge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 62px;
+    z-index: 1;
+    pointer-events: none;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :root[data-theme='atlas'] button.metric:hover .atlas-card-ridge,
+  :root:not([data-theme='cinema']) button.metric:hover .atlas-card-ridge {
+    transform: translateY(-4px) scaleX(1.03);
+  }
+
+  /* ---- Warm Buttons ---- */
+  :root[data-theme='atlas'] .button,
+  :root:not([data-theme='cinema']) .button {
+    background: #F4ECE0;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding-inline: 16px;
+    font-weight: 550;
+    transition:
+      background 0.18s ease,
+      border-color 0.18s ease,
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.18s ease;
+  }
+
+  :root[data-theme='atlas'] .button:hover:enabled,
+  :root:not([data-theme='cinema']) .button:hover:enabled {
+    background: #EBDFCC;
+    border-color: #CBBBA0;
+    transform: translateY(-1px);
+  }
+
+  :root[data-theme='atlas'] .button.primary,
+  :root:not([data-theme='cinema']) .button.primary {
+    background: #1D4B55;
+    color: #FDF7EC;
+    border-color: #173F48;
+    box-shadow: 0 4px 12px rgba(29, 75, 85, 0.22);
+  }
+
+  :root[data-theme='atlas'] .button.primary:hover:enabled,
+  :root:not([data-theme='cinema']) .button.primary:hover:enabled {
+    background: #245D69;
+    box-shadow: 0 6px 16px rgba(29, 75, 85, 0.28);
+  }
+
+  :root[data-theme='atlas'] .button.present-button,
+  :root:not([data-theme='cinema']) .button.present-button {
+    background: var(--pill-active);
+    color: var(--pill-active-ink);
+    border-color: #EAC98F;
+    font-weight: 600;
+  }
+
+  :root[data-theme='atlas'] .button.present-button:hover:enabled,
+  :root:not([data-theme='cinema']) .button.present-button:hover:enabled {
+    background: #FCD896;
+  }
+
+  :root[data-theme='atlas'] select,
+  :root:not([data-theme='cinema']) select,
+  :root[data-theme='atlas'] input[type='number'],
+  :root:not([data-theme='cinema']) input[type='number'],
+  :root[data-theme='atlas'] input[type='text'],
+  :root:not([data-theme='cinema']) input[type='text'] {
+    background: #F6EFE2;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  /* ---- Inner Sub-Cards, Pills, Tables & Alerts ---- */
+  :root[data-theme='atlas'] .dayzero-stat,
+  :root:not([data-theme='cinema']) .dayzero-stat,
+  :root[data-theme='atlas'] .stress-card,
+  :root:not([data-theme='cinema']) .stress-card,
+  :root[data-theme='atlas'] .rec-card,
+  :root:not([data-theme='cinema']) .rec-card,
+  :root[data-theme='atlas'] .stage-node,
+  :root:not([data-theme='cinema']) .stage-node,
+  :root[data-theme='atlas'] .contrast-strip,
+  :root:not([data-theme='cinema']) .contrast-strip,
+  :root[data-theme='atlas'] .mechanism-step,
+  :root:not([data-theme='cinema']) .mechanism-step,
+  :root[data-theme='atlas'] .year-tab,
+  :root:not([data-theme='cinema']) .year-tab,
+  :root[data-theme='atlas'] .outcome-banner,
+  :root:not([data-theme='cinema']) .outcome-banner,
+  :root[data-theme='atlas'] .timeline-bar,
+  :root:not([data-theme='cinema']) .timeline-bar {
+    background: #F5EEE1;
+    border-color: var(--border);
+    border-radius: 14px;
+  }
+
+  :root[data-theme='atlas'] .year-tab.active,
+  :root:not([data-theme='cinema']) .year-tab.active,
+  :root[data-theme='atlas'] .mechanism-step.active,
+  :root:not([data-theme='cinema']) .mechanism-step.active,
+  :root[data-theme='atlas'] .stress-card.selected,
+  :root:not([data-theme='cinema']) .stress-card.selected {
+    background: var(--pill-active);
+    border-color: #DFB774;
+  }
+
+  :root[data-theme='atlas'] .year-tab.active strong,
+  :root:not([data-theme='cinema']) .year-tab.active strong {
+    color: var(--pill-active-ink);
+  }
+
+  :root[data-theme='atlas'] .horizon-pills button,
+  :root:not([data-theme='cinema']) .horizon-pills button {
+    background: #F3EBDC;
+    border-color: var(--border);
+    color: var(--secondary);
+    border-radius: 999px;
+  }
+
+  :root[data-theme='atlas'] .horizon-pills button.active,
+  :root:not([data-theme='cinema']) .horizon-pills button.active {
+    background: #1D4B55;
+    border-color: #1D4B55;
+    color: #FDF7EC;
+  }
+
+  :root[data-theme='atlas'] .enso-pill,
+  :root:not([data-theme='cinema']) .enso-pill {
+    border-radius: 999px;
+    background: #EFE7D8;
+    border-color: var(--border);
+    color: var(--ink);
+  }
+
+  :root[data-theme='atlas'] .enso-pill.success,
+  :root:not([data-theme='cinema']) .enso-pill.success {
+    background: #E2EFE4;
+    border-color: #B4CEBA;
+    color: #2D5A3D;
+  }
+
+  :root[data-theme='atlas'] .enso-pill.warning,
+  :root:not([data-theme='cinema']) .enso-pill.warning {
+    background: #FBEBD2;
+    border-color: #E7C48B;
+    color: #7D4E13;
+  }
+
+  :root[data-theme='atlas'] .enso-pill.warm,
+  :root:not([data-theme='cinema']) .enso-pill.warm {
+    background: #F9E3D8;
+    border-color: #E5B29A;
+    color: #8A391E;
+  }
+
+  :root[data-theme='atlas'] .enso-pill.cyan,
+  :root:not([data-theme='cinema']) .enso-pill.cyan {
+    background: #E0EFF2;
+    border-color: #B3D2D8;
+    color: #1A5562;
+  }
+
+  :root[data-theme='atlas'] thead th,
+  :root:not([data-theme='cinema']) thead th {
+    background: #F0E7D7;
+    color: var(--ink);
+    border-color: var(--border);
+  }
+
+  :root[data-theme='atlas'] tbody tr:hover,
+  :root:not([data-theme='cinema']) tbody tr:hover {
+    background: #F5EDE0;
+  }
+
+  :root[data-theme='atlas'] .dayzero-number,
+  :root:not([data-theme='cinema']) .dayzero-number {
+    color: var(--ink);
+  }
+
+  :root[data-theme='atlas'] .dayzero-number.caution,
+  :root:not([data-theme='cinema']) .dayzero-number.caution {
+    color: #C27B29;
+  }
+
+  :root[data-theme='atlas'] .dayzero-number.critical,
+  :root:not([data-theme='cinema']) .dayzero-number.critical {
+    color: #C65736;
+  }
+
+  :root[data-theme='atlas'] .dayzero-number.horizon,
+  :root:not([data-theme='cinema']) .dayzero-number.horizon {
+    color: #3C7250;
+  }
+
+  /* Quick Vista Thumbnail List Rows */
+  .atlas-vista-list {
+    display: grid;
+    gap: 10px;
+    padding: 0 20px 18px;
+  }
+
+  .atlas-vista-row {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .atlas-vista-row:hover {
+    background: #EFE6D5;
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(24, 56, 65, 0.08);
+  }
+
+  .atlas-vista-row strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .atlas-vista-row span {
+    display: block;
+    font-size: 12px;
+    color: var(--secondary);
+  }
+
+  .atlas-vista-row svg:last-child {
+    margin-left: auto;
+    color: var(--secondary);
+  }
+
+  /* ---- Keep Pacific & 3D Network Richly Styled Inside Rounded Atlas Frames ---- */
+  :root[data-theme='atlas'] .pacific-svg-box,
+  :root:not([data-theme='cinema']) .pacific-svg-box {
+    border-radius: 14px;
+    background: #173B46;
+    border-color: #2B5964;
+  }
+
+  :root[data-theme='atlas'] .pacific-disclaimer,
+  :root:not([data-theme='cinema']) .pacific-disclaimer {
+    background: #13313A;
+    color: #C4D8DA;
+    border-top-color: #2B5964;
+  }
+
+  :root[data-theme='atlas'] .map-stage,
+  :root:not([data-theme='cinema']) .map-stage {
+    background: #163B45;
+  }
+
+  :root[data-theme='atlas'] .network-panel .panel-body,
+  :root:not([data-theme='cinema']) .network-panel .panel-body {
+    padding-top: 10px;
+  }
+
+  :root[data-theme='atlas'] .toast,
+  :root:not([data-theme='cinema']) .toast {
+    background: #1D4B55;
+    color: #FDF7EC;
+    border: 1px solid #2D6773;
+    border-radius: 999px;
+    box-shadow: 0 12px 28px rgba(17, 46, 53, 0.25);
+  }
+
+  :root[data-theme='atlas'] .modal,
+  :root:not([data-theme='cinema']) .modal {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 22px 54px rgba(17, 46, 53, 0.28);
+  }
+
+  /* ---- Bottom Illustrated Valley Footer ---- */
+  .atlas-footer-valley {
+    position: relative;
+    margin-top: 24px;
+    margin-inline: -24px;
+    margin-bottom: -24px;
+    height: 112px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .atlas-valley-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .atlas-footer-pill {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 22px;
+    border-radius: 999px;
+    background: #FBF7EE;
+    border: 1px solid #E2D6C2;
+    box-shadow: 0 6px 20px rgba(15, 42, 48, 0.16);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13.5px;
+    color: #173B44;
+  }
+
+  .atlas-footer-pill .pill-rule {
+    width: 24px;
+    height: 1px;
+    background: #C9A978;
+  }
+
+  /* ---- Judge Demonstration Mode in Atlas Theme ---- */
+  :root[data-theme='atlas'] .demo-shell,
+  :root:not([data-theme='cinema']) .demo-shell {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+
+  :root[data-theme='atlas'] .demo-topbar,
+  :root:not([data-theme='cinema']) .demo-topbar,
+  :root[data-theme='atlas'] .demo-footer,
+  :root:not([data-theme='cinema']) .demo-footer,
+  :root[data-theme='atlas'] .demo-progress,
+  :root:not([data-theme='cinema']) .demo-progress {
+    background: rgba(251, 247, 238, 0.92);
+    border-color: var(--border);
+  }
+
+  :root[data-theme='atlas'] .demo-progress button.done,
+  :root:not([data-theme='cinema']) .demo-progress button.done {
+    background: #1D4B55;
+  }
+
+  :root[data-theme='atlas'] .demo-progress button.current,
+  :root:not([data-theme='cinema']) .demo-progress button.current {
+    background: #DA7B55;
+  }
+
+  :root[data-theme='atlas'] .demo-stage h1,
+  :root:not([data-theme='cinema']) .demo-stage h1 {
+    font-family: var(--serif);
+    color: var(--ink);
+  }
+
+  /* ---- Smooth Page, Card & Tab Entrance Animations ---- */
+  :root[data-motion='on'] .page > *,
+  :root[data-motion='on'] .enso-stack > * {
+    animation: atlasFadeRise 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  :root[data-motion='on'] .enso-stack > *:nth-child(2) {
+    animation-delay: 45ms;
+  }
+  :root[data-motion='on'] .enso-stack > *:nth-child(3) {
+    animation-delay: 90ms;
+  }
+  :root[data-motion='on'] .enso-stack > *:nth-child(4) {
+    animation-delay: 135ms;
+  }
+  :root[data-motion='on'] .metrics > * {
+    animation: atlasFadeRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  :root[data-motion='on'] .metrics > *:nth-child(2) { animation-delay: 50ms; }
+  :root[data-motion='on'] .metrics > *:nth-child(3) { animation-delay: 100ms; }
+  :root[data-motion='on'] .metrics > *:nth-child(4) { animation-delay: 150ms; }
+
+  @keyframes atlasFadeRise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes atlasDriftA {
+    from { transform: translateX(-16px); }
+    to { transform: translateX(22px); }
+  }
+
+  @keyframes atlasDriftB {
+    from { transform: translateX(18px); }
+    to { transform: translateX(-20px); }
+  }
+
+  @keyframes atlasSunBreathe {
+    from { transform: scale(0.96); opacity: 0.85; }
+    to { transform: scale(1.06); opacity: 1; }
+  }
+
+  @keyframes atlasWaveSlide {
+    from { transform: translateX(-8px); }
+    to { transform: translateX(8px); }
+  }
+
+  /* ---- Responsive Mobile Adjustments ---- */
+  @media (max-width: 1000px) {
+    :root[data-theme='atlas'] .sidebar,
+    :root:not([data-theme='cinema']) .sidebar {
+      top: 0;
+      bottom: 0;
+      left: 0;
+      border-radius: 0 28px 28px 0;
+      width: 244px;
+    }
+
+    :root[data-theme='atlas'] .workspace,
+    :root:not([data-theme='cinema']) .workspace,
+    :root[data-theme='atlas'] .app.collapsed .workspace,
+    :root:not([data-theme='cinema']) .app.collapsed .workspace {
+      margin-left: 0;
+    }
+
+    :root[data-theme='atlas'] .topbar,
+    :root:not([data-theme='cinema']) .topbar {
+      margin: 10px 12px 0;
+      border-radius: 20px;
+      padding: 6px 10px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    :root[data-theme='atlas'] .page,
+    :root:not([data-theme='cinema']) .page {
+      padding: 14px 12px 20px;
+    }
+
+    .atlas-footer-valley {
+      margin-inline: -12px;
+      margin-bottom: -20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .atlas-footer-pill {
+      font-size: 11.5px;
+      padding: 7px 14px;
+    }
+    .atlas-footer-pill .pill-rule {
+      display: none;
+    }
+  }
+}

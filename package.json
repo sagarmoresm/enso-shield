@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Offline municipal water intelligence prototype for Butibori",
   "scripts": {
-    "test": "node --test tests/model.test.mjs",
+    "test": "node --test tests/model.test.mjs tests/enso.test.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",

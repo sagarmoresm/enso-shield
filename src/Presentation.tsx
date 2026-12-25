@@ -73,7 +73,7 @@ export function Presentation({ close }: { close: () => void }) {
   }
   useEffect(() => {
     function keys(e: KeyboardEvent) {
-      if (document.querySelector('.map-expanded')) return
+      if (document.querySelector('.map-expanded, .display-options')) return
       if (e.key !== 'Escape' && (e.target as HTMLElement).closest('select,input,[role="img"]')) return
       if (e.key === 'Escape') exit()
       if (e.key === 'ArrowRight') move(step + 1)

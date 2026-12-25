@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as PointerInput } from 'react'
 import { useMotion } from './Display'
 import {
+  Box,
   Expand,
   Minus,
   Plus,
@@ -21,6 +22,7 @@ import 'leaflet/dist/leaflet.css'
 import { zones, zoneCode, clamp } from './model'
 import type { Allocation } from './model'
 import { Panel, fmt, pct, useWidth } from './visuals'
+import { Network3D } from './components/Network3D'
 
 export type Selection = { id: number; pipe: boolean }
 type Point = [number, number]
@@ -388,7 +390,9 @@ export function NetworkMap(props: NetworkProps) {
   const motion = useMotion()
   const { allocation, selection, onSelect } = props
   const [layer, setLayer] = useState(selection?.pipe ? 'Estimated leakage' : layers[0])
-  const [geo, setGeo] = useState(false)
+  const [viewMode, setViewMode] = useState<'schematic' | '3d' | 'geo'>('schematic')
+  const geo = viewMode === 'geo'
+  const [reset3dSignal, setReset3dSignal] = useState(0)
   const [loading, setLoading] = useState(false)
   const [failed, setFailed] = useState(false)
   const [zoom, setZoom] = useState(1)
@@ -397,6 +401,7 @@ export function NetworkMap(props: NetworkProps) {
   const [stage, width] = useWidth()
   const geographic = useRef<HTMLDivElement>(null)
   const map = useRef<L.Map | null>(null)
+  const savedView = useRef<{ center: L.LatLng; zoom: number } | null>(null)
   const overlay = useRef<L.LayerGroup | null>(null)
   const compact = width > 0 && width < 550
   const select = (value: Selection) => {
@@ -417,7 +422,10 @@ export function NetworkMap(props: NetworkProps) {
     return () => document.removeEventListener('keydown', exit, true)
   }, [full])
   useEffect(() => {
-    if (!geo || !geographic.current) return
+    if (!geo || !geographic.current) {
+      savedView.current = null
+      return
+    }
     setLoading(true)
     const instance = L.map(geographic.current, {
       zoomControl: false,
@@ -427,7 +435,7 @@ export function NetworkMap(props: NetworkProps) {
       inertia: motion,
       scrollWheelZoom: false,
       zoomSnap: 0.25,
-    }).setView(center, 13)
+    }).setView(savedView.current?.center ?? center, savedView.current?.zoom ?? 13)
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -435,7 +443,7 @@ export function NetworkMap(props: NetworkProps) {
     let errors = 0
     const fallback = () => {
       setFailed(true)
-      setGeo(false)
+      setViewMode('schematic')
     }
     window.addEventListener('offline', fallback)
     const deadline = window.setTimeout(fallback, 7000)
@@ -451,8 +459,10 @@ export function NetworkMap(props: NetworkProps) {
     map.current = instance
     const resize = new ResizeObserver(() => instance.invalidateSize())
     resize.observe(geographic.current)
-    fitNetwork(instance)
+    if (!savedView.current) fitNetwork(instance)
     return () => {
+      // Leaflet reads animation options on creation. Keep the viewport when motion changes.
+      savedView.current = { center: instance.getCenter(), zoom: instance.getZoom() }
       window.removeEventListener('offline', fallback)
       window.clearTimeout(deadline)
       resize.disconnect()
@@ -524,6 +534,7 @@ export function NetworkMap(props: NetworkProps) {
   function resetView() {
     setZoom(1)
     setOffset([0, 0])
+    setReset3dSignal((s) => s + 1)
     if (map.current) fitNetwork(map.current)
   }
   return (
@@ -535,9 +546,9 @@ export function NetworkMap(props: NetworkProps) {
           <div className="view-switch">
             <button
               aria-label="Network Schematic"
-              aria-pressed={!geo}
+              aria-pressed={viewMode === 'schematic'}
               onClick={() => {
-                setGeo(false)
+                setViewMode('schematic')
                 setFailed(false)
               }}
             >
@@ -545,11 +556,23 @@ export function NetworkMap(props: NetworkProps) {
               Schematic
             </button>
             <button
-              aria-label="Geographic View"
-              aria-pressed={geo}
+              aria-label="3D Network View"
+              aria-pressed={viewMode === '3d'}
               onClick={() => {
-                setFailed(!navigator.onLine)
-                setGeo(navigator.onLine)
+                setViewMode('3d')
+                setFailed(false)
+              }}
+            >
+              <Box size={14} />
+              3D
+            </button>
+            <button
+              aria-label="Geographic View"
+              aria-pressed={viewMode === 'geo'}
+              onClick={() => {
+                const online = navigator.onLine
+                setFailed(!online)
+                setViewMode(online ? 'geo' : 'schematic')
               }}
             >
               <MapIcon size={14} />
@@ -570,8 +593,18 @@ export function NetworkMap(props: NetworkProps) {
         className={'map-stage' + (geo ? ' geographic-stage' : '') + (compact ? ' compact-stage' : '')}
         ref={stage}
       >
-        {geo ? (
+        {viewMode === 'geo' ? (
           <div className="geographic" ref={geographic} />
+        ) : viewMode === '3d' ? (
+          <Network3D
+            allocation={props.allocation}
+            selection={props.selection}
+            onSelect={select}
+            running={props.running}
+            layer={layer}
+            zoom={zoom}
+            resetSignal={reset3dSignal}
+          />
         ) : (
           <Schematic
             {...props}
@@ -609,7 +642,8 @@ export function NetworkMap(props: NetworkProps) {
         )}
         {!geo && (
           <span className="map-caption">
-            <Navigation size={11} /> Simulated network
+            <Navigation size={11} />{' '}
+            {viewMode === '3d' ? 'Simulated 3D network · Drag to orbit' : 'Simulated network'}
           </span>
         )}
       </div>

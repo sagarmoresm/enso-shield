@@ -1,0 +1,722 @@
+/* ============================================================
+   ENSO SHIELD — Tactile 3D Glossy Pill Buttons
+   Applied strictly to buttons & segmented controls only.
+   Cards, panels, typography, sidebar container, and layout
+   remain untouched.
+
+   State palette (matching uploaded reference):
+   - Default : Vivid glossy azure blue pill + cyan bottom rim + outer ring
+   - Hover   : Vivid glossy amber/orange pill + dark ink + golden edge gleam
+   - Focus   : Deep glossy midnight navy pill + electric blue inner/outer rim
+   - Pressed : Frosted pearl-white pill + dark navy ink + subtle outer ring
+   - Loading : Glossy crimson-red pill + fiery orange pulsing rim sheen
+   - Success : Frosted silver-pearl pill + calm slate ink + crisp outline
+   ============================================================ */
+
+@media screen {
+  /* ---- Core tactile 3D glossy button base ---- */
+  :root[data-theme] .button,
+  :root[data-theme='atlas'] .button.primary,
+  :root[data-theme='atlas'] .button.present-button,
+  :root:not([data-theme='cinema']) .button,
+  :root:not([data-theme='cinema']) .button.primary,
+  :root:not([data-theme='cinema']) .button.present-button,
+  :root[data-theme='cinema'] .button,
+  :root[data-theme='cinema'] .button.primary,
+  :root[data-theme='cinema'] .button.present-button {
+    position: relative;
+    isolation: isolate;
+    border-radius: 9999px;
+    border: 1px solid rgba(0, 74, 189, 0.72);
+    background:
+      linear-gradient(180deg, #42b4ff 0%, #1186ff 42%, #0066eb 78%, #0082f5 100%);
+    color: #ffffff;
+    font-weight: 650;
+    letter-spacing: 0.005em;
+    text-shadow: 0 1px 2px rgba(0, 42, 120, 0.35);
+    box-shadow:
+      /* Inner specular bevel */
+      inset 0 2px 2px rgba(255, 255, 255, 0.62),
+      inset 0 -3px 6px rgba(90, 232, 255, 0.52),
+      /* 3D pill depth */
+      0 3px 0 #0047b3,
+      0 7px 16px -4px rgba(0, 108, 255, 0.45),
+      /* Signature outer hairline halo ring */
+      0 0 0 3px rgba(255, 255, 255, 0.2),
+      0 0 0 4px rgba(26, 124, 255, 0.26);
+    transition:
+      background 0.22s ease,
+      color 0.18s ease,
+      border-color 0.2s ease,
+      transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s ease,
+      text-shadow 0.18s ease;
+  }
+
+  /* Glossy curved upper reflection sheen */
+  :root[data-theme] .button::before,
+  :root:not([data-theme='cinema']) .button::before,
+  :root[data-theme='cinema'] .button::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 2px;
+    height: 44%;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.08) 100%);
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.2s ease, background 0.2s ease;
+  }
+
+  /* Subtle animated corner edge gleam on hover / loading */
+  :root[data-theme] .button::after,
+  :root:not([data-theme='cinema']) .button::after,
+  :root[data-theme='cinema'] .button::after {
+    content: '';
+    position: absolute;
+    right: 6px;
+    bottom: -2px;
+    width: 34px;
+    height: 8px;
+    border-radius: 9999px;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.95) 0%, rgba(255, 214, 102, 0.72) 45%, transparent 78%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(0.6px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+
+  :root[data-theme] .button > *,
+  :root:not([data-theme='cinema']) .button > *,
+  :root[data-theme='cinema'] .button > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  :root[data-theme] .button svg,
+  :root:not([data-theme='cinema']) .button svg,
+  :root[data-theme='cinema'] .button svg {
+    color: currentColor;
+  }
+
+  /* ---- Compact padding guard for .small ---- */
+  :root[data-theme] .button.small,
+  :root:not([data-theme='cinema']) .button.small,
+  :root[data-theme='cinema'] .button.small {
+    padding-inline: 13px;
+    font-size: 12.5px;
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6),
+      inset 0 -2px 5px rgba(90, 232, 255, 0.5),
+      0 2px 0 #0047b3,
+      0 5px 12px -3px rgba(0, 108, 255, 0.4),
+      0 0 0 2px rgba(255, 255, 255, 0.18),
+      0 0 0 3px rgba(26, 124, 255, 0.22);
+  }
+
+  /* ---- HOVER: Vivid Glossy Amber / Orange Pill ---- */
+  :root[data-theme] .button:hover:enabled,
+  :root[data-theme='atlas'] .button.primary:hover:enabled,
+  :root[data-theme='atlas'] .button.present-button:hover:enabled,
+  :root:not([data-theme='cinema']) .button:hover:enabled,
+  :root:not([data-theme='cinema']) .button.primary:hover:enabled,
+  :root:not([data-theme='cinema']) .button.present-button:hover:enabled,
+  :root[data-theme='cinema'] .button:hover:enabled,
+  :root[data-theme='cinema'] .button.primary:hover:enabled,
+  :root[data-theme='cinema'] .button.present-button:hover:enabled {
+    border-color: rgba(217, 94, 0, 0.85);
+    background:
+      linear-gradient(180deg, #ffd080 0%, #ffa033 44%, #f76d05 82%, #ff9b2e 100%);
+    color: #0f172a;
+    text-shadow: 0 1px 0 rgba(255, 240, 210, 0.55);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 2px 2px rgba(255, 255, 255, 0.72),
+      inset 0 -3px 7px rgba(255, 232, 148, 0.72),
+      0 3px 0 #c94e00,
+      0 9px 20px -4px rgba(255, 130, 20, 0.58),
+      0 0 12px rgba(255, 168, 52, 0.35),
+      0 0 0 3px rgba(255, 210, 140, 0.26);
+  }
+
+  :root[data-theme] .button:hover:enabled::after,
+  :root:not([data-theme='cinema']) .button:hover:enabled::after,
+  :root[data-theme='cinema'] .button:hover:enabled::after {
+    opacity: 1;
+    transform: translateX(-2px) scaleX(1.18);
+  }
+
+  /* ---- FOCUS: Deep Glossy Midnight Navy Pill + Electric Blue Rim ---- */
+  :root[data-theme] .button:focus-visible,
+  :root[data-theme='atlas'] .button.primary:focus-visible,
+  :root[data-theme='atlas'] .button.present-button:focus-visible,
+  :root:not([data-theme='cinema']) .button:focus-visible,
+  :root:not([data-theme='cinema']) .button.primary:focus-visible,
+  :root:not([data-theme='cinema']) .button.present-button:focus-visible,
+  :root[data-theme='cinema'] .button:focus-visible,
+  :root[data-theme='cinema'] .button.primary:focus-visible,
+  :root[data-theme='cinema'] .button.present-button:focus-visible {
+    outline: none;
+    border-color: #1e62ff;
+    background:
+      linear-gradient(180deg, #1b3f75 0%, #0a2042 46%, #030e24 84%, #0f3688 100%);
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    box-shadow:
+      inset 0 2px 2px rgba(145, 195, 255, 0.45),
+      inset 0 -3px 6px rgba(32, 108, 255, 0.65),
+      0 3px 0 #020816,
+      0 7px 18px -4px rgba(18, 86, 255, 0.58),
+      0 0 0 2px rgba(38, 114, 255, 0.85),
+      0 0 0 4px rgba(38, 114, 255, 0.24);
+  }
+
+  /* ---- PRESSED (:active): Frosted Pearl-White Pill ---- */
+  :root[data-theme] .button:active:enabled,
+  :root[data-theme='atlas'] .button.primary:active:enabled,
+  :root[data-theme='atlas'] .button.present-button:active:enabled,
+  :root:not([data-theme='cinema']) .button:active:enabled,
+  :root:not([data-theme='cinema']) .button.primary:active:enabled,
+  :root:not([data-theme='cinema']) .button.present-button:active:enabled,
+  :root[data-theme='cinema'] .button:active:enabled,
+  :root[data-theme='cinema'] .button.primary:active:enabled,
+  :root[data-theme='cinema'] .button.present-button:active:enabled {
+    border-color: rgba(148, 168, 198, 0.78);
+    background:
+      linear-gradient(180deg, #ffffff 0%, #e9f0fa 52%, #ced9ea 100%);
+    color: #0e1e38;
+    text-shadow: none;
+    transform: translateY(1.5px);
+    box-shadow:
+      inset 0 2px 4px rgba(15, 38, 82, 0.14),
+      inset 0 -2px 2px rgba(255, 255, 255, 0.85),
+      0 1px 0 rgba(120, 142, 174, 0.65),
+      0 2px 6px rgba(15, 38, 82, 0.18),
+      0 0 0 3px rgba(255, 255, 255, 0.42),
+      0 0 0 4px rgba(96, 134, 198, 0.28);
+  }
+
+  :root[data-theme] .button:active:enabled::after,
+  :root:not([data-theme='cinema']) .button:active:enabled::after,
+  :root[data-theme='cinema'] .button:active:enabled::after {
+    opacity: 0;
+  }
+
+  /* ---- LOADING / DANGER: Glossy Crimson-Red Pill -> Fiery Orange Sheen ---- */
+  :root[data-theme] .button[aria-busy='true'],
+  :root[data-theme] .button.is-loading,
+  :root[data-theme] .button.danger,
+  :root:not([data-theme='cinema']) .button[aria-busy='true'],
+  :root:not([data-theme='cinema']) .button.is-loading,
+  :root:not([data-theme='cinema']) .button.danger,
+  :root[data-theme='cinema'] .button[aria-busy='true'],
+  :root[data-theme='cinema'] .button.is-loading,
+  :root[data-theme='cinema'] .button.danger {
+    border-color: rgba(160, 0, 0, 0.85);
+    background:
+      linear-gradient(180deg, #ff5b4d 0%, #dc1212 48%, #9c0202 86%, #d91c1c 100%);
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(80, 0, 0, 0.45);
+    box-shadow:
+      inset 0 2px 2px rgba(255, 198, 190, 0.55),
+      inset 0 -3px 6px rgba(255, 118, 56, 0.62),
+      0 3px 0 #780000,
+      0 7px 16px -4px rgba(220, 20, 20, 0.52),
+      0 0 0 3px rgba(255, 210, 205, 0.25),
+      0 0 0 4px rgba(224, 34, 34, 0.28);
+  }
+
+  :root[data-theme] .button[aria-busy='true']::after,
+  :root[data-theme] .button.is-loading::after,
+  :root:not([data-theme='cinema']) .button[aria-busy='true']::after,
+  :root:not([data-theme='cinema']) .button.is-loading::after {
+    opacity: 1;
+    animation: btnFlarePulse 1.3s ease-in-out infinite alternate;
+  }
+
+  :root[data-theme] .button[aria-busy='true'],
+  :root[data-theme] .button.is-loading,
+  :root:not([data-theme='cinema']) .button[aria-busy='true'],
+  :root:not([data-theme='cinema']) .button.is-loading {
+    animation: btnLoadingShift 1.6s ease-in-out infinite alternate;
+  }
+
+  /* ---- SUCCESS / DISABLED: Soft Frosted Pearl-Silver Pill ---- */
+  :root[data-theme] .button.success,
+  :root[data-theme] .button[data-state='success'],
+  :root:not([data-theme='cinema']) .button.success,
+  :root:not([data-theme='cinema']) .button[data-state='success'],
+  :root[data-theme='cinema'] .button.success,
+  :root[data-theme='cinema'] .button[data-state='success'] {
+    border-color: rgba(164, 179, 198, 0.68);
+    background: linear-gradient(180deg, #f4f7fb 0%, #e1e8f1 62%, #d2dce9 100%);
+    color: #465a73;
+    text-shadow: none;
+    box-shadow:
+      inset 0 2px 2px rgba(255, 255, 255, 0.85),
+      inset 0 -2px 3px rgba(130, 152, 182, 0.22),
+      0 2px 0 rgba(160, 176, 198, 0.45),
+      0 4px 10px -4px rgba(40, 66, 102, 0.16),
+      0 0 0 3px rgba(226, 232, 240, 0.42);
+  }
+
+  :root[data-theme] .button:disabled,
+  :root:not([data-theme='cinema']) .button:disabled,
+  :root[data-theme='cinema'] .button:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+    border-color: rgba(176, 189, 206, 0.56);
+    background: linear-gradient(180deg, #f2f5f9 0%, #e2e8f0 100%);
+    color: #6b7d94;
+    text-shadow: none;
+    transform: none;
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.78),
+      0 0 0 2px rgba(203, 213, 225, 0.34);
+  }
+
+  :root[data-theme] .button:disabled::before,
+  :root:not([data-theme='cinema']) .button:disabled::before,
+  :root[data-theme='cinema'] .button:disabled::before {
+    opacity: 0.45;
+  }
+
+  /* ---- Tactile pill treatment for segmented tab & view switches ---- */
+  :root[data-theme] .enso-tabs button,
+  :root:not([data-theme='cinema']) .enso-tabs button,
+  :root[data-theme] .view-switch button,
+  :root:not([data-theme='cinema']) .view-switch button {
+    position: relative;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    transition:
+      background 0.2s ease,
+      color 0.18s ease,
+      box-shadow 0.2s ease,
+      transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :root[data-theme] .enso-tabs button:hover:not(.active),
+  :root:not([data-theme='cinema']) .enso-tabs button:hover:not(.active),
+  :root[data-theme] .view-switch button:hover:not([aria-pressed='true']),
+  :root:not([data-theme='cinema']) .view-switch button:hover:not([aria-pressed='true']) {
+    background: linear-gradient(180deg, #ffd080 0%, #ffa033 48%, #f76d05 100%);
+    color: #0f172a;
+    border-color: rgba(217, 94, 0, 0.55);
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.68),
+      inset 0 -2px 4px rgba(255, 230, 140, 0.6),
+      0 3px 10px -2px rgba(255, 130, 20, 0.45);
+  }
+
+  :root[data-theme] .enso-tabs button.active,
+  :root:not([data-theme='cinema']) .enso-tabs button.active,
+  :root[data-theme] .view-switch button[aria-pressed='true'],
+  :root:not([data-theme='cinema']) .view-switch button[aria-pressed='true'] {
+    background: linear-gradient(180deg, #42b4ff 0%, #1186ff 46%, #0066eb 100%);
+    color: #ffffff;
+    border-color: rgba(0, 74, 189, 0.7);
+    text-shadow: 0 1px 2px rgba(0, 42, 120, 0.32);
+    font-weight: 650;
+    box-shadow:
+      inset 0 2px 2px rgba(255, 255, 255, 0.62),
+      inset 0 -2.5px 5px rgba(90, 232, 255, 0.52),
+      0 2px 0 #0047b3,
+      0 5px 12px -3px rgba(0, 108, 255, 0.45);
+  }
+
+  :root[data-theme] .enso-tabs button:focus-visible,
+  :root:not([data-theme='cinema']) .enso-tabs button:focus-visible,
+  :root[data-theme] .view-switch button:focus-visible,
+  :root:not([data-theme='cinema']) .view-switch button:focus-visible {
+    outline: none;
+    background: linear-gradient(180deg, #1b3f75 0%, #0a2042 50%, #030e24 100%);
+    color: #ffffff;
+    border-color: #1e62ff;
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(145, 195, 255, 0.42),
+      0 0 0 2px rgba(38, 114, 255, 0.78);
+  }
+
+  :root[data-theme] .enso-tabs button:active,
+  :root:not([data-theme='cinema']) .enso-tabs button:active,
+  :root[data-theme] .view-switch button:active,
+  :root:not([data-theme='cinema']) .view-switch button:active {
+    background: linear-gradient(180deg, #ffffff 0%, #e9f0fa 52%, #ced9ea 100%);
+    color: #0e1e38;
+    text-shadow: none;
+    transform: translateY(1px);
+  }
+
+  /* ---- Horizon pills (30d / 60d / 90d / 120d / 180d) ---- */
+  :root[data-theme] .horizon-pills button,
+  :root:not([data-theme='cinema']) .horizon-pills button {
+    border-radius: 9999px;
+    border: 1px solid rgba(164, 179, 198, 0.68);
+    background: linear-gradient(180deg, #f4f7fb 0%, #e1e8f1 100%);
+    color: #364b63;
+    font-weight: 600;
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.8),
+      0 1px 0 rgba(160, 176, 198, 0.42);
+    transition: background 0.2s ease, color 0.16s ease, box-shadow 0.2s ease, transform 0.14s ease;
+  }
+
+  :root[data-theme] .horizon-pills button:hover:not(.active),
+  :root:not([data-theme='cinema']) .horizon-pills button:hover:not(.active) {
+    background: linear-gradient(180deg, #ffd080 0%, #ffa033 48%, #f76d05 100%);
+    color: #0f172a;
+    border-color: rgba(217, 94, 0, 0.7);
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.68),
+      0 4px 12px -2px rgba(255, 130, 20, 0.45);
+    transform: translateY(-1px);
+  }
+
+  :root[data-theme] .horizon-pills button.active,
+  :root:not([data-theme='cinema']) .horizon-pills button.active {
+    background: linear-gradient(180deg, #42b4ff 0%, #1186ff 46%, #0066eb 100%);
+    color: #ffffff;
+    border-color: rgba(0, 74, 189, 0.74);
+    text-shadow: 0 1px 2px rgba(0, 42, 120, 0.35);
+    box-shadow:
+      inset 0 2px 2px rgba(255, 255, 255, 0.62),
+      inset 0 -2.5px 5px rgba(90, 232, 255, 0.52),
+      0 2px 0 #0047b3,
+      0 5px 12px -3px rgba(0, 108, 255, 0.45);
+  }
+
+  /* ---- Historical Year Chips (.year-tab) ---- */
+  :root[data-theme] .year-tab,
+  :root:not([data-theme='cinema']) .year-tab {
+    position: relative;
+    border-radius: 9999px;
+    border: 1px solid rgba(154, 174, 198, 0.66);
+    background: linear-gradient(180deg, #f6f8fc 0%, #e4ebf4 100%);
+    box-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
+      0 2px 0 rgba(156, 175, 198, 0.38),
+      0 4px 10px -4px rgba(15, 38, 82, 0.14);
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease, color 0.18s ease;
+  }
+
+  :root[data-theme] .year-tab:hover:not(.active),
+  :root:not([data-theme='cinema']) .year-tab:hover:not(.active) {
+    border-color: rgba(217, 94, 0, 0.78);
+    background: linear-gradient(180deg, #ffd080 0%, #ffa033 48%, #f76d05 100%);
+    box-shadow:
+      inset 0 2px 2px rgba(255, 255, 255, 0.7),
+      inset 0 -2px 5px rgba(255, 230, 140, 0.68),
+      0 2px 0 #c94e00,
+      0 7px 14px -3px rgba(255, 130, 20, 0.48);
+    transform: translateY(-1px);
+  }
+
+  :root[data-theme] .year-tab:hover:not(.active) strong,
+  :root[data-theme] .year-tab:hover:not(.active) span,
+  :root:not([data-theme='cinema']) .year-tab:hover:not(.active) strong,
+  :root:not([data-theme='cinema']) .year-tab:hover:not(.active) span {
+    color: #0f172a;
+  }
+
+  :root[data-theme] .year-tab.active,
+  :root:not([data-theme='cinema']) .year-tab.active {
+    border-color: rgba(0, 74, 189, 0.75);
+    background: linear-gradient(180deg, #42b4ff 0%, #1186ff 46%, #0066eb 100%);
+    box-shadow:
+      inset 0 2px 2px rgba(255, 255, 255, 0.62),
+      inset 0 -3px 6px rgba(90, 232, 255, 0.55),
+      0 3px 0 #0047b3,
+      0 7px 16px -4px rgba(0, 108, 255, 0.48),
+      0 0 0 2px rgba(255, 255, 255, 0.25);
+  }
+
+  :root[data-theme] .year-tab.active strong,
+  :root[data-theme] .year-tab.active span,
+  :root:not([data-theme='cinema']) .year-tab.active strong,
+  :root:not([data-theme='cinema']) .year-tab.active span {
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 42, 120, 0.35);
+  }
+
+  :root[data-theme] .year-tab:focus-visible,
+  :root:not([data-theme='cinema']) .year-tab:focus-visible {
+    outline: none;
+    border-color: #1e62ff;
+    background: linear-gradient(180deg, #1b3f75 0%, #0a2042 50%, #030e24 100%);
+    box-shadow:
+      inset 0 2px 2px rgba(145, 195, 255, 0.42),
+      0 0 0 2px rgba(38, 114, 255, 0.85);
+  }
+
+  :root[data-theme] .year-tab:focus-visible strong,
+  :root[data-theme] .year-tab:focus-visible span,
+  :root:not([data-theme='cinema']) .year-tab:focus-visible strong,
+  :root:not([data-theme='cinema']) .year-tab:focus-visible span {
+    color: #ffffff;
+  }
+
+  /* ---- Sidebar navigation buttons (only the buttons, container untouched) ---- */
+  :root[data-theme] .sidebar nav button,
+  :root:not([data-theme='cinema']) .sidebar nav button {
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    transition:
+      background 0.2s ease,
+      color 0.18s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :root[data-theme] .sidebar nav button:hover:not(.active),
+  :root:not([data-theme='cinema']) .sidebar nav button:hover:not(.active) {
+    background: linear-gradient(180deg, #ffd080 0%, #ffa033 48%, #f76d05 100%);
+    color: #0f172a;
+    border-color: rgba(217, 94, 0, 0.72);
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.68),
+      inset 0 -2px 4px rgba(255, 232, 148, 0.65),
+      0 3px 12px -2px rgba(255, 130, 20, 0.48);
+    transform: translateX(3px);
+  }
+
+  :root[data-theme] .sidebar nav button:hover:not(.active) svg,
+  :root:not([data-theme='cinema']) .sidebar nav button:hover:not(.active) svg {
+    color: #0f172a;
+  }
+
+  :root[data-theme] .sidebar nav button.active,
+  :root:not([data-theme='cinema']) .sidebar nav button.active {
+    background: linear-gradient(180deg, #42b4ff 0%, #1186ff 46%, #0066eb 100%);
+    color: #ffffff;
+    border-color: rgba(0, 74, 189, 0.72);
+    text-shadow: 0 1px 2px rgba(0, 42, 120, 0.35);
+    font-weight: 650;
+    box-shadow:
+      inset 0 2px 2px rgba(255, 255, 255, 0.62),
+      inset 0 -3px 6px rgba(90, 232, 255, 0.52),
+      0 2px 0 #0047b3,
+      0 6px 14px -3px rgba(0, 108, 255, 0.48),
+      0 0 0 2px rgba(255, 255, 255, 0.14);
+  }
+
+  :root[data-theme] .sidebar nav button.active svg,
+  :root:not([data-theme='cinema']) .sidebar nav button.active svg {
+    color: #ffffff;
+  }
+
+  :root[data-theme] .sidebar nav button:focus-visible,
+  :root:not([data-theme='cinema']) .sidebar nav button:focus-visible {
+    outline: none;
+    background: linear-gradient(180deg, #1b3f75 0%, #0a2042 50%, #030e24 100%);
+    color: #ffffff;
+    border-color: #1e62ff;
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(145, 195, 255, 0.45),
+      0 0 0 2px rgba(38, 114, 255, 0.85);
+  }
+
+  :root[data-theme] .sidebar nav button:active,
+  :root:not([data-theme='cinema']) .sidebar nav button:active {
+    background: linear-gradient(180deg, #ffffff 0%, #e9f0fa 52%, #ced9ea 100%);
+    color: #0e1e38;
+    text-shadow: none;
+    transform: translateY(1px);
+  }
+
+  /* ---- Circular glossy icon buttons (.icon-button) ---- */
+  :root[data-theme] .icon-button,
+  :root:not([data-theme='cinema']) .icon-button {
+    border-radius: 9999px;
+    border: 1px solid rgba(154, 174, 198, 0.62);
+    background: linear-gradient(180deg, #f4f7fb 0%, #e1e8f1 100%);
+    color: #0f2547;
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.82),
+      0 2px 0 rgba(150, 168, 192, 0.36),
+      0 4px 10px -4px rgba(15, 38, 82, 0.16);
+    transition: background 0.18s ease, color 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+  }
+
+  :root[data-theme] .icon-button:hover,
+  :root:not([data-theme='cinema']) .icon-button:hover {
+    background: linear-gradient(180deg, #ffd080 0%, #ffa033 48%, #f76d05 100%);
+    color: #0f172a;
+    border-color: rgba(217, 94, 0, 0.72);
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.68),
+      0 4px 12px -2px rgba(255, 130, 20, 0.48);
+    transform: translateY(-1px);
+  }
+
+  :root[data-theme] .icon-button:focus-visible,
+  :root:not([data-theme='cinema']) .icon-button:focus-visible {
+    outline: none;
+    background: linear-gradient(180deg, #1b3f75 0%, #0a2042 50%, #030e24 100%);
+    color: #ffffff;
+    border-color: #1e62ff;
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(145, 195, 255, 0.42),
+      0 0 0 2px rgba(38, 114, 255, 0.82);
+  }
+
+  :root[data-theme] .icon-button:active,
+  :root:not([data-theme='cinema']) .icon-button:active {
+    background: linear-gradient(180deg, #ffffff 0%, #e9f0fa 52%, #ced9ea 100%);
+    color: #0e1e38;
+    transform: translateY(1px);
+  }
+
+  /* ---- Sidebar collapse / bare icon button keep subtle polish ---- */
+  :root[data-theme] .bare-icon,
+  :root:not([data-theme='cinema']) .bare-icon {
+    border-radius: 9999px;
+  }
+
+  :root[data-theme] .bare-icon:hover,
+  :root:not([data-theme='cinema']) .bare-icon:hover {
+    background: linear-gradient(180deg, #ffd080 0%, #ffa033 48%, #f76d05 100%);
+    color: #0f172a;
+    box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.65);
+  }
+
+  /* ---- Display options dropdown buttons ---- */
+  :root[data-theme] .display-options button,
+  :root:not([data-theme='cinema']) .display-options button {
+    border-radius: 9999px;
+    transition: background 0.18s ease, color 0.16s ease, box-shadow 0.18s ease;
+  }
+
+  :root[data-theme] .display-options button:hover,
+  :root:not([data-theme='cinema']) .display-options button:hover {
+    background: linear-gradient(180deg, #ffd080 0%, #ffa033 48%, #f76d05 100%);
+    color: #0f172a;
+  }
+
+  /* ---- Simulation control pill button inside sidebar ---- */
+  :root[data-theme] .sim-control button,
+  :root:not([data-theme='cinema']) .sim-control button {
+    border-radius: 9999px;
+    border: 1px solid rgba(90, 174, 255, 0.45);
+    background: linear-gradient(180deg, rgba(66, 180, 255, 0.28) 0%, rgba(0, 102, 235, 0.36) 100%);
+    color: #ffffff;
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.32),
+      0 3px 10px -2px rgba(0, 42, 92, 0.38);
+    transition: background 0.2s ease, color 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  :root[data-theme] .sim-control button small,
+  :root:not([data-theme='cinema']) .sim-control button small {
+    color: #dcebff;
+  }
+
+  :root[data-theme] .sim-control button:hover,
+  :root:not([data-theme='cinema']) .sim-control button:hover {
+    background: linear-gradient(180deg, #ffd080 0%, #ffa033 48%, #f76d05 100%);
+    color: #0f172a;
+    border-color: rgba(217, 94, 0, 0.72);
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.68),
+      0 4px 12px -2px rgba(255, 130, 20, 0.48);
+  }
+
+  :root[data-theme] .sim-control button:hover small,
+  :root:not([data-theme='cinema']) .sim-control button:hover small {
+    color: #331e00;
+  }
+
+  :root[data-theme] .sim-control button:focus-visible,
+  :root:not([data-theme='cinema']) .sim-control button:focus-visible {
+    outline: none;
+    background: linear-gradient(180deg, #1b3f75 0%, #0a2042 50%, #030e24 100%);
+    color: #ffffff;
+    border-color: #1e62ff;
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(145, 195, 255, 0.45),
+      0 0 0 2px rgba(38, 114, 255, 0.85);
+  }
+
+  /* ---- Keep dark-mode halo balanced ---- */
+  :root[data-theme='cinema'] .button {
+    box-shadow:
+      inset 0 2px 2px rgba(255, 255, 255, 0.58),
+      inset 0 -3px 6px rgba(90, 232, 255, 0.5),
+      0 3px 0 #003e9e,
+      0 8px 18px -4px rgba(0, 118, 255, 0.52),
+      0 0 0 2px rgba(255, 255, 255, 0.08),
+      0 0 0 3px rgba(52, 139, 255, 0.34);
+  }
+
+  :root[data-theme='cinema'] .icon-button {
+    background: linear-gradient(180deg, #1b3f75 0%, #0a2042 52%, #041028 100%);
+    border-color: rgba(74, 146, 255, 0.55);
+    color: #eef5ff;
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(145, 195, 255, 0.35),
+      0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  :root[data-theme='cinema'] .year-tab {
+    background: linear-gradient(180deg, #16304e 0%, #0d2138 100%);
+    border-color: rgba(74, 146, 255, 0.38);
+  }
+
+  :root[data-theme='cinema'] .horizon-pills button {
+    background: linear-gradient(180deg, #16304e 0%, #0d2138 100%);
+    border-color: rgba(74, 146, 255, 0.38);
+    color: #cfe0f5;
+  }
+
+  /* ---- Keyframes for loading glow ---- */
+  @keyframes btnFlarePulse {
+    from {
+      opacity: 0.45;
+      transform: translateX(-10px) scaleX(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(4px) scaleX(1.3);
+    }
+  }
+
+  @keyframes btnLoadingShift {
+    from {
+      filter: hue-rotate(0deg) saturate(1.04);
+    }
+    to {
+      filter: hue-rotate(12deg) saturate(1.22);
+    }
+  }
+
+  /* ---- Reduced motion / Display motion toggle ---- */
+  :root[data-motion='off'] .button,
+  :root[data-motion='off'] .button::after,
+  :root[data-motion='off'] .enso-tabs button,
+  :root[data-motion='off'] .view-switch button,
+  :root[data-motion='off'] .year-tab,
+  :root[data-motion='off'] .horizon-pills button,
+  :root[data-motion='off'] .sidebar nav button,
+  :root[data-motion='off'] .icon-button {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button,
+    .button::after,
+    .enso-tabs button,
+    .view-switch button,
+    .year-tab,
+    .horizon-pills button,
+    .sidebar nav button,
+    .icon-button {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
