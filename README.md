@@ -1,5 +1,8 @@
 # Aqua Sentinel
 
+WORKING LINK : elnino.websm.workers.dev
+
+
 **Every Drop. Intelligently Distributed.**
 
 A software-only municipal water planning prototype for PS 1.2, *Smart Water supply System for a City*, focused on Butibori Nagar Parishad. Aqua Sentinel monitors simulated water flow, forecasts demand and compares distribution policies during shortages. The supplied text brief contains the PS 1.2 wording used here.
